@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Status — userandom.ch</title>
+<meta name="description" content="Status of the userandom.ch services: Shelf, Dashboard, Random, Skins.">
+<meta name="theme-color" content="#0e0e13"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='%233fb68b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>// Accent hint cookie (non-sensitive colour, set by the apps
+// at login); public page, no account data. Violet by default.
+var m=document.cookie.match(/(?:^|; )accent=(#[0-9a-fA-F]{6})/);
+if(m)document.documentElement.style.setProperty("--amber",m[1]);</script>
+</head>
+<body>
+<header>
+  <div class="topbar"><a class="brand" href="https://userandom.ch/">userandom<span class="brand-dot">.</span>ch</a></div>
+  <h1>Status<span class="title-dot">.</span></h1>
+  <div class="sub" id="updated">Loading…</div>
+</header>
+<div class="banner" id="banner"></div>
+<main id="services"></main>
+<footer>
+  Checked every 5 minutes. History for the last 24 hours.
+  <a href="https://userandom.ch">userandom.ch</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
