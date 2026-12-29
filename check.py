@@ -4,6 +4,7 @@ Run by GitHub Actions every 5 minutes, outside the server being
 checked, so the status page stays up when the server is down.
 History (last 24 h of checks) is kept in history.json.
 """
+import concurrent.futures
 import json
 import os
 import time
@@ -51,9 +52,14 @@ def main():
     except (OSError, ValueError):
         history = {}
 
+    # Probe in parallel: worst case is one 10 s timeout, not six.
+    # executor.map keeps TARGETS order in the output.
+    with concurrent.futures.ThreadPoolExecutor(
+            max_workers=len(TARGETS)) as pool:
+        results = list(pool.map(probe, [url for _, url in TARGETS]))
+
     services = []
-    for name, url in TARGETS:
-        ok, ms = probe(url)
+    for (name, url), (ok, ms) in zip(TARGETS, results):
         rows = [r for r in history.get(name, []) if r[0] >= now - KEEP]
         rows.append([now, int(ok)])
         history[name] = rows
