@@ -23,6 +23,7 @@ TARGETS = [
     ("Skins", "https://skins.userandom.ch/login"),
     ("Random", "https://random.userandom.ch/login"),
     ("Health", "https://health.userandom.ch/login"),
+    ("Stats", "https://stats.userandom.ch/login"),
 ]
 
 
@@ -52,7 +53,7 @@ def main():
     except (OSError, ValueError):
         history = {}
 
-    # Probe in parallel: worst case is one 10 s timeout, not six.
+    # Probe in parallel: worst case is one 10 s timeout, not seven.
     # executor.map keeps TARGETS order in the output.
     with concurrent.futures.ThreadPoolExecutor(
             max_workers=len(TARGETS)) as pool:

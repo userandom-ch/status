@@ -14,7 +14,7 @@ if the server goes down, this page stays up and says so.
   uses offset minutes with a second attempt two minutes later, and
   the page flags its data as stale when no check has landed for
   15 minutes.
-- `check.py` probes Shelf, Dashboard, Hub, Skins, Random and Health
+- `check.py` probes Shelf, Dashboard, Hub, Skins, Random, Health and Stats
   over HTTPS, appends the result to `history.json` (last 24 hours)
   and writes `data.json` with the current state and hourly uptime.
 - The workflow commits the updated data and deploys the page
