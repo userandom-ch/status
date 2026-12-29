@@ -47,6 +47,16 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # The Pages artifact lookup occasionally fails transiently on
+      # GitHub side (run 72, 2026-12-29: upload succeeded, deploy
+      # reported no artifact). Retry once before failing the run.
       - name: Deploy to GitHub Pages
         id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before deploy retry
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deploy to GitHub Pages
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
