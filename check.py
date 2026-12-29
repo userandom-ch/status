@@ -18,9 +18,10 @@ KEEP = 24 * 3600
 TARGETS = [
     ("Shelf", "https://shelf.userandom.ch/login"),
     ("Dashboard", "https://dashboard.userandom.ch/login"),
-    ("userandom.ch", "https://userandom.ch/"),
+    ("Hub", "https://userandom.ch/"),
     ("Skins", "https://skins.userandom.ch/login"),
     ("Random", "https://random.userandom.ch/login"),
+    ("Health", "https://health.userandom.ch/login"),
 ]
 
 
