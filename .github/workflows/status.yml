@@ -27,7 +27,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # Always check out the latest main, not the commit that triggered
+      # the run: a queued run can start after newer runs have pushed
+      # fresh history, and committing on the stale trigger commit makes
+      # the push below fail as non-fast-forward.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Check services
         run: python3 check.py
       - name: Commit history
