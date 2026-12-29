@@ -13,10 +13,13 @@ function ago(ts, now) {
 
 function render(data) {
   const down = data.services.filter(s => s.ok === false);
-  bannerEl.className = "banner show " + (down.length ? "down" : "ok");
-  bannerEl.textContent = down.length
-    ? down.length + (down.length === 1 ? " service is down." : " services are down.")
-    : "All services are online.";
+  const stale = Date.now() / 1000 - data.now > 15 * 60;
+  bannerEl.className = "banner show " + (down.length || stale ? "down" : "ok");
+  bannerEl.textContent = stale
+    ? "Status data is stale — checks are not running."
+    : down.length
+      ? down.length + (down.length === 1 ? " service is down." : " services are down.")
+      : "All services are online.";
   updatedEl.textContent = "Last checked: " +
     new Date(data.now * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
 
@@ -44,7 +47,7 @@ function render(data) {
     const parts = [];
     if (s.ms !== null && s.ok) parts.push(s.ms + " ms");
     if (s.uptime_24h !== null) parts.push(s.uptime_24h + "% over 24 h");
-    parts.push("checked " + ago(s.checked_at, data.now));
+    parts.push("checked " + ago(s.checked_at, Date.now() / 1000));
     parts.forEach(p => {
       const span = document.createElement("span");
       span.textContent = p;

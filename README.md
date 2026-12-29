@@ -8,8 +8,12 @@ if the server goes down, this page stays up and says so.
 
 ## How it works
 
-- A GitHub Actions workflow (`.github/workflows/status.yml`) runs
-  every 5 minutes and on every push to `main`.
+- A GitHub Actions workflow (`.github/workflows/status.yml`) is
+  scheduled every 5 minutes and runs on every push to `main`.
+  GitHub can delay or drop scheduled runs under load, so the cron
+  uses offset minutes with a second attempt two minutes later, and
+  the page flags its data as stale when no check has landed for
+  15 minutes.
 - `check.py` probes Shelf, Dashboard, userandom.ch, Skins and Random
   over HTTPS, appends the result to `history.json` (last 24 hours)
   and writes `data.json` with the current state and hourly uptime.

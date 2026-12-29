@@ -2,7 +2,11 @@ name: Status check
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # GitHub drops scheduled runs under load, most often on popular
+    # minute marks. Offset minutes and a second attempt two minutes
+    # later; the concurrency group below prevents overlapping runs.
+    - cron: "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"
+    - cron: "5,10,15,20,25,30,35,40,45,50,55,0 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
