@@ -21,6 +21,8 @@
   --pink:#ec4899;--violet:#8b5cf6;--amber:var(--accent);
   --grad:linear-gradient(92deg,#7c3aed 0%,#a855f7 48%,#ec4899 100%);
 }
+/* Gradient seam fix (same rule as shared): pin origin/repeat so bordered gradient surfaces never show a wrapped fringe. */
+*{background-origin:border-box!important;background-repeat:no-repeat!important}
 @media(min-width:760px){:root{--gutter:28px}}
 /* Accent gradient pairs, mirroring shared common.css. */
 body[data-accent="amber"]{--accent:#f5b544;--accent-a:#b45309;--accent-b:#fb923c;
