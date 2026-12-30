@@ -14,7 +14,8 @@ function ago(ts, now) {
 function render(data) {
   const down = data.services.filter(s => s.ok === false);
   const stale = Date.now() / 1000 - data.now > 15 * 60;
-  bannerEl.className = "banner show " + (down.length || stale ? "down" : "ok");
+  bannerEl.className = "banner show " +
+    (stale ? "stale" : down.length ? "down" : "ok");
   bannerEl.textContent = stale
     ? "Status data is stale — checks are not running."
     : down.length
@@ -45,7 +46,7 @@ function render(data) {
     const meta = document.createElement("div");
     meta.className = "meta";
     const parts = [];
-    if (s.ms !== null && s.ok) parts.push(s.ms + " ms");
+    if (s.ms !== null) parts.push(s.ms + " ms response");
     if (s.uptime_24h !== null) parts.push(s.uptime_24h + "% over 24 h");
     parts.push("checked " + ago(s.checked_at, Date.now() / 1000));
     parts.forEach(p => {
